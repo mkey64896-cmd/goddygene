@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1e">
+  <title>QRGen Pro - QR & Barcode Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">▦ QRGen <span>Pro</span></a>
+  <nav><a href="#generator">Generator</a><a href="#saved">My Codes</a><a href="#features">Features</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">✦ FREE QR & BARCODE TOOL</div>
+    <h1>Create. Customize. <span>Connect.</span></h1>
+    <p>Generate beautiful QR codes and professional barcodes in seconds.</p>
+  </section>
+  <section class="generator" id="generator">
+    <div class="panel">
+      <div class="tabs"><button id="qrTab" class="tab active">▦ QR Code</button><button id="barTab" class="tab">▥ Barcode</button></div>
+      <div id="qrForm">
+        <label for="content">Your content</label>
+        <textarea id="content" maxlength="2000" placeholder="Enter a URL or text..."></textarea>
+        <div class="quick-types">
+          <button data-type="url" class="type active">🌐 URL</button><button data-type="text" class="type">T Text</button>
+          <button data-type="wifi" class="type">⌁ Wi-Fi</button><button data-type="email" class="type">✉ Email</button>
+        </div>
+        <div id="extraFields"></div>
+        <h3>🎨 Customize your code</h3>
+        <div class="settings-grid">
+          <div><label for="qrColor">Code color</label><input id="qrColor" type="color" value="#791cff"></div>
+          <div><label for="bgColor">Background</label><input id="bgColor" type="color" value="#ffffff"></div>
+          <div><label for="qrSize">Size</label><select id="qrSize"><option>200</option><option selected>300</option><option>400</option><option>600</option></select></div>
+          <div><label for="qrMargin">Margin</label><select id="qrMargin"><option value="1">Small</option><option value="4" selected>Medium</option><option value="8">Large</option></select></div>
+        </div>
+        <label for="logoFile">Optional logo</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+        <div class="checks"><label><input type="checkbox" id="transparent"> Transparent background</label></div>
+        <button class="primary full" id="generateQR">✨ Generate QR Code</button>
+      </div>
+      <div id="barForm" hidden>
+        <label for="barContent">Barcode content</label><input id="barContent" maxlength="100" placeholder="Enter product code or number">
+        <label for="barFormat">Barcode format</label>
+        <select id="barFormat"><option value="CODE128">CODE128 - General purpose</option><option value="EAN13">EAN-13</option><option value="UPC">UPC-A</option><option value="CODE39">CODE39</option><option value="ITF14">ITF-14</option></select>
+        <div class="settings-grid"><div><label for="barColor">Barcode color</label><input id="barColor" type="color" value="#111111"></div><div><label for="barBg">Background</label><input id="barBg" type="color" value="#ffffff"></div></div>
+        <button class="primary full" id="generateBar">✨ Generate Barcode</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <div class="preview-heading"><div><h2>Your Preview</h2><p>Generated in your browser</p></div><span class="live-badge">● READY</span></div>
+      <div class="preview-stage" id="previewStage">
+        <div id="qrOutput"></div><svg id="barcodeOutput" style="display:none"></svg>
+        <p id="emptyState">▦<br>Your code will appear here</p>
+      </div>
+      <div class="download-grid">
+        <button class="primary" id="downloadPNG">↓ Download PNG</button><button class="secondary" id="downloadSVG">↓ Download SVG</button>
+        <button class="secondary" id="saveCode">♡ Save Code</button><button class="secondary" id="shareCode">↗ Share Code</button>
+      </div>
+    </div>
+  </section>
+  <section class="features" id="features">
+    <div class="section-heading"><div class="eyebrow">BUILT FOR EVERYONE</div><h2>Everything you need, <span>in one place.</span></h2></div>
+    <div class="feature-grid">
+      <article class="panel feature-card"><div class="feature-icon">▦</div><h3>QR Generator</h3><p>Create QR codes for links, text, Wi-Fi and email.</p></article>
+      <article class="panel feature-card"><div class="feature-icon">▥</div><h3>Barcode Maker</h3><p>Generate CODE128, EAN-13, UPC-A and more.</p></article>
+      <article class="panel feature-card"><div class="feature-icon">🎨</div><h3>Custom Design</h3><p>Personalize colors, size and logo.</p></article>
+      <article class="panel feature-card"><div class="feature-icon">🔒</div><h3>Privacy First</h3><p>Content is processed in your browser.</p></article>
+    </div>
+  </section>
+  <section class="saved-section panel" id="saved">
+    <div class="preview-heading"><div><h2>♡ My Saved Codes</h2><p>Saved on this device</p></div><button class="secondary" id="clearSaved">Clear All</button></div>
+    <div id="savedList"></div>
+  </section>
+</main>
+<footer><a class="brand" href="#">QRGen <span>Pro</span></a><p>Free QR & Barcode Generator · Made for creators and businesses.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
